@@ -1,0 +1,52 @@
+---
+layout: default
+---
+
+{% assign categories = site.categories | sort %}
+
+<div class="home-page">
+  <section class="hero">
+    <p class="eyebrow">SPACE OF JIA <span>·</span> 个人博客</p>
+    <h1>记录生活，<br>也记录走过的路。</h1>
+    <p class="hero-description">关于生活、成长、回忆与工作的文字，都收录于此。</p>
+    <a class="hero-link" href="#文章">浏览文章 <span aria-hidden="true">↓</span></a>
+    <div class="hero-note" aria-hidden="true">随笔<br>与回忆</div>
+  </section>
+
+  <section class="article-section" id="文章">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">JOURNAL</p>
+        <h2>文章目录</h2>
+      </div>
+      <p class="article-count">共 {{ site.posts | size }} 篇文章</p>
+    </div>
+
+    <nav class="category-nav" aria-label="文章分类">
+      {% for category in categories %}
+        <a href="#{{ category[0] | slugify: 'raw' }}">{{ category[0] }}<span>{{ category[1] | size }}</span></a>
+      {% endfor %}
+    </nav>
+
+    {% for category in categories %}
+      <section class="category-section" id="{{ category[0] | slugify: 'raw' }}">
+        <div class="category-heading">
+          <h3>{{ category[0] }}</h3>
+          <span>{{ category[1] | size }} 篇</span>
+        </div>
+        <div class="post-list">
+          {% for post in category[1] %}
+            <article class="post-card">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+              <div class="post-card-content">
+                <h4><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h4>
+                <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 120 }}</p>
+              </div>
+              <a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.title | escape }}">↗</a>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </section>
+</div>

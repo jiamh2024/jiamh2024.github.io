@@ -1,6 +1,6 @@
 # Space of Jia
 
-这是一个使用 Jekyll 和 Minima 主题构建、托管在 GitHub Pages 上的博客。
+这是一个使用 Jekyll 和 Minima 主题构建、托管在 GitHub Pages 上的博客，并在 Minima 基础上自定义了首页布局和样式。
 
 ## 发布文章
 
